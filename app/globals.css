@@ -28,3 +28,7 @@
   color: #a5b4fc;
   overflow-x: auto;
 }
+
+button{
+  cursor: pointer;
+}
