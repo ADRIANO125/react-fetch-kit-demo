@@ -1,13 +1,13 @@
 'use client';
 import { useTabFetch, Skeleton, EmptyState } from 'react-fetch-kit';
-import { Sidebar, PageShell } from '@/components/Layout';
+import { PageShell } from '@/components/Layout';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiUser, HiDocumentText, HiCheckCircle } from 'react-icons/hi2';
 
 const TABS = [
-  { key: 'users',  url: 'https://jsonplaceholder.typicode.com/users?_limit=8',  label: 'Users',  icon: HiUser },
-  { key: 'posts',  url: 'https://jsonplaceholder.typicode.com/posts?_limit=8',  label: 'Posts',  icon: HiDocumentText },
-  { key: 'todos',  url: 'https://jsonplaceholder.typicode.com/todos?_limit=8',  label: 'Todos',  icon: HiCheckCircle },
+  { key: 'users', url: 'https://jsonplaceholder.typicode.com/users?_limit=8', label: 'Users', icon: HiUser },
+  { key: 'posts', url: 'https://jsonplaceholder.typicode.com/posts?_limit=8', label: 'Posts', icon: HiDocumentText },
+  { key: 'todos', url: 'https://jsonplaceholder.typicode.com/todos?_limit=8', label: 'Todos', icon: HiCheckCircle },
 ];
 
 import { API_DOCS } from '@/data/api-docs';
@@ -64,11 +64,9 @@ export default function TabsPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-y-auto">
+    <div className="w-full">
+      <main className="py-4">
         <PageShell
-          title="useTabFetch"
           subtitle="Fetches different data per tab. Each tab is cached individually so switching back doesn't re-fetch. Works with any number of tabs."
           hook="Advanced Hook"
           code={CODE}
@@ -81,14 +79,13 @@ export default function TabsPage() {
           ]}
         >
           {/* Tab Bar */}
-          <div className="flex gap-1 p-1 rounded-xl bg-white/[0.04] mb-4">
+          <div className="flex flex-wrap sm:flex-nowrap gap-1 p-1 rounded-xl bg-white/[0.04] mb-6">
             {TABS.map(tab => (
               <button
                 key={tab.key}
                 onClick={() => setTab(tab.key)}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium transition relative ${
-                  activeTab === tab.key ? 'text-white' : 'text-slate-400 hover:text-slate-200'
-                }`}
+                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium transition relative ${activeTab === tab.key ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                  }`}
               >
                 {activeTab === tab.key && (
                   <motion.div layoutId="tab-bg" className="absolute inset-0 bg-white/[0.08] rounded-lg" />

@@ -1,6 +1,6 @@
 'use client';
 import { useInfiniteFetch, Loader, EmptyState } from 'react-fetch-kit';
-import { Sidebar, PageShell } from '@/components/Layout';
+import { PageShell } from '@/components/Layout';
 import { motion } from 'framer-motion';
 import { HiArrowDown, HiChatBubbleLeft, HiHandThumbUp } from 'react-icons/hi2';
 
@@ -21,11 +21,9 @@ export default function InfinitePage() {
     });
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-y-auto">
+    <div className="w-full">
+      <main className="py-4">
         <PageShell
-          title="useInfiniteFetch"
           subtitle="Accumulates data across loads. Exposes loadMore, hasMore, and isFetchingMore — plug directly into a 'Load More' button or IntersectionObserver."
           hook="Advanced Hook"
           code={CODE}

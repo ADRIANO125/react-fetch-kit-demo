@@ -2,31 +2,68 @@
 
 @layer base {
   body {
-    background-color: #0a0a0f;
+    background-color: #030305;
     color: #e2e8f0;
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
   }
   * { box-sizing: border-box; }
-  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.05); border-radius: 9999px; }
 }
 
 @utility glass {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
-  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.01);
+  border: 1px solid rgba(255,255,255,0.05);
+  backdrop-filter: blur(24px);
+}
+
+@utility aura-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: -10;
+}
+
+@utility text-glow {
+  text-shadow: 0 0 30px rgba(96, 165, 250, 0.3);
+}
+
+@utility spotlight-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(30px, -50px); }
+  66% { transform: translate(-20px, 40px); }
+}
+
+@utility animate-float {
+  animation: float 20s ease-in-out infinite;
 }
 
 @utility code-block {
-  background: #0d0d14;
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 16px;
   font-family: 'Fira Code', 'JetBrains Mono', monospace;
   font-size: 0.78rem;
-  line-height: 1.7;
+  line-height: 1.8;
   color: #a5b4fc;
   overflow-x: auto;
+  backdrop-filter: blur(8px);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }
 
 button{

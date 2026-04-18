@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Loader, ToastContainer, useToast, Skeleton, EmptyState } from 'react-fetch-kit';
-import { Sidebar, PageShell } from '@/components/Layout';
+import { PageShell } from '@/components/Layout';
 import {
   HiCheckCircle, HiXCircle, HiInformationCircle,
   HiExclamationTriangle, HiArrowPath, HiInboxStack
@@ -25,9 +25,9 @@ toast.success('Done!');
 
 const LOADER_VARIANTS = [
   { variant: 'spinner' as const, color: '#4f8ef7', label: 'spinner' },
-  { variant: 'ring'    as const, color: '#a78bfa', label: 'ring' },
-  { variant: 'dots'   as const, color: '#4ade80', label: 'dots' },
-  { variant: 'pulse'  as const, color: '#fb923c', label: 'pulse' },
+  { variant: 'ring' as const, color: '#a78bfa', label: 'ring' },
+  { variant: 'dots' as const, color: '#4ade80', label: 'dots' },
+  { variant: 'pulse' as const, color: '#fb923c', label: 'pulse' },
 ];
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
@@ -38,11 +38,9 @@ export default function UIPage() {
   const [skeletonColor, setSkeletonColor] = useState('#1e1e2e');
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-y-auto">
+    <div className="w-full">
+      <main className="py-4">
         <PageShell
-          title="UI Components"
           subtitle="Four ready-to-use components that inject their CSS automatically — no stylesheet imports needed. All accept any CSS color value."
           hook="UI Components"
           code={CODE}
@@ -58,16 +56,16 @@ export default function UIPage() {
             {/* Loader */}
             <div className="glass rounded-2xl p-5">
               <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-4">Loader — 4 Variants</p>
-              <div className="grid grid-cols-4 gap-4 mb-5">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 {LOADER_VARIANTS.map(({ variant, color, label }) => (
-                  <div key={variant} className="flex flex-col items-center gap-2">
+                  <div key={variant} className="flex flex-col items-center gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
                     <Loader variant={variant} color={color} size="md" />
-                    <span className="text-[10px] font-mono text-slate-500">{label}</span>
+                    <span className="text-[10px] font-bold font-mono text-slate-500 uppercase tracking-widest">{label}</span>
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-3">Sizes (spinner)</p>
-              <div className="flex items-end gap-5">
+              <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-4">Sizes (spinner)</p>
+              <div className="flex flex-wrap items-end justify-between sm:justify-start gap-4 sm:gap-8 bg-white/[0.02] p-4 rounded-xl border border-white/[0.04]">
                 {SIZES.map((size) => (
                   <div key={size} className="flex flex-col items-center gap-2">
                     <Loader size={size} color="#60a5fa" variant="spinner" />
@@ -80,20 +78,20 @@ export default function UIPage() {
             {/* Toast */}
             <div className="glass rounded-2xl p-5">
               <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-3">Toast — 5 Types</p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                 {[
                   { fn: () => toast.success('Operation successful!'), label: 'success', Icon: HiCheckCircle, color: '#4ade80' },
                   { fn: () => toast.error('Something went wrong!'), label: 'error', Icon: HiXCircle, color: '#f87171' },
                   { fn: () => toast.info('Here is some info.'), label: 'info', Icon: HiInformationCircle, color: '#60a5fa' },
                   { fn: () => toast.warning('Please be careful!'), label: 'warning', Icon: HiExclamationTriangle, color: '#fbbf24' },
                   { fn: () => toast.loading('Processing request...'), label: 'loading', Icon: HiArrowPath, color: '#a78bfa' },
-                  { fn: () => toast.dismiss(), label: 'dismiss all', Icon: HiXCircle, color: '#f87171' },
+                  { fn: () => toast.dismiss(), label: 'dismiss', Icon: HiXCircle, color: '#f87171' },
                 ].map(({ fn, label, Icon, color }) => (
                   <button key={label} onClick={fn}
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-sm text-slate-300 transition"
+                    className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.05] text-[13px] text-slate-300 transition-all active:scale-95 group overflow-hidden"
                   >
-                    <Icon className="w-4 h-4 shrink-0" style={{ color }} />
-                    toast.{label}()
+                    <Icon className="w-4 h-4 shrink-0 transition-transform group-hover:rotate-12" style={{ color }} />
+                    <span className="truncate">toast.{label}()</span>
                   </button>
                 ))}
               </div>
